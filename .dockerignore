@@ -1,0 +1,7 @@
+**/__pycache__
+**/node_modules
+frontend/dist
+backend/data
+backend/model_new
+backend/model_old
+.git

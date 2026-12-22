@@ -1,0 +1,14 @@
+services:
+  resistoscan:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - resistoscan-data:/data
+    environment:
+      # optional: an admin account created on first start
+      RESISTOSCAN_ADMIN_EMAIL: ${RESISTOSCAN_ADMIN_EMAIL:-}
+      RESISTOSCAN_ADMIN_PASSWORD: ${RESISTOSCAN_ADMIN_PASSWORD:-}
+
+volumes:
+  resistoscan-data:
