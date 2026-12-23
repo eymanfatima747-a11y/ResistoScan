@@ -41,6 +41,13 @@ def test_wrong_file_type(client):
     assert reply.status_code == 400
 
 
+def test_large_genome_is_accepted_as_file(client):
+    # the web page sends pasted DNA this way, because text fields are limited to 1 MB
+    genome = b">big\n" + b"ACGT" * 1_250_000
+    reply = client.post("/api/inspect", files={"file": ("pasted.fasta", genome)})
+    assert reply.status_code == 200 and reply.json()["total_length"] == 5_000_000
+
+
 def test_guest_analysis(client, genome):
     reply = client.post("/api/jobs", data={"text": genome, "engine": "kmer"})
     assert reply.status_code == 200

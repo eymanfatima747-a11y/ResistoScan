@@ -22,7 +22,9 @@ export async function request(path, { method = "GET", body, json, jobId } = {}) 
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(json);
   }
-  const reply = await fetch(BASE + "/api" + path, { method, headers, body });
+  const reply = await fetch(BASE + "/api" + path, { method, headers, body }).catch(() => {
+    throw new Error("Cannot reach the ResistoScan server. Check that the backend is running, then try again.");
+  });
   if (!reply.ok) {
     const data = await reply.json().catch(() => ({}));
     const detail = typeof data.detail === "string" ? data.detail

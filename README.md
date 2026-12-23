@@ -21,6 +21,8 @@ It is a standard two-part application:
 
 ---
 
+Full project documentation: [docs/ResistoScan_Documentation.docx](docs/ResistoScan_Documentation.docx)
+
 ## Features
 
 - Input from a **file upload**, **pasted sequence**, **NCBI accession number**, or one of three **sample genomes**
@@ -105,7 +107,7 @@ cd backend
 pytest
 ```
 
-24 tests cover the FASTA parser, k-mers, Smith-Waterman, filtering, the saved model (including hidden and mutated genes)
+25 tests cover the FASTA parser, k-mers, Smith-Waterman, filtering, the saved model (including hidden and mutated genes)
 and the whole API: guest access, accounts, permissions, CSV and PDF.
 
 ---

@@ -20,7 +20,10 @@ export default function NewAnalysis({ info, user }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
-  const input = () => ({ [source]: values[source] });
+  // Pasted DNA is sent as a file: the server limits plain text fields to 1 MB, files to 20 MB.
+  const input = () => (source === "text"
+    ? { file: values.text.trim() ? new File([values.text], "pasted.fasta") : null }
+    : { [source]: values[source] });
   const change = (key, value) => { setValues({ ...values, [key]: value }); setStats(null); setError(""); };
 
   const send = async (path, extra = {}) => {
